@@ -65,7 +65,6 @@ public class Main {
         displayStudentDetails(student);
     }
 
-
     public static void displayStudentDetails(Student student) {
         System.out.println("======= STUDENT DETAILS =======");
         System.out.println("ID: " + student.getId());
@@ -74,5 +73,7 @@ public class Main {
         System.out.println("Email: " + student.getEmail());
         System.out.println("Batch: " + student.getBatch());
         System.out.println("Active: " + student.isActive());
+
+        System.out.println("Display Name: " + student.getDisplayName());
     }
 }
