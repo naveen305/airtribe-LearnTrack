@@ -20,6 +20,7 @@ public class Main {
 
             if (choice == 1) {
                 addStudent(scanner);
+                viewAllStudents();
             } else if (choice == 2) {
 
             } else if (choice == 3) {
