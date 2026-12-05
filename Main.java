@@ -1,7 +1,10 @@
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
+
+    private static ArrayList<Student> students = new ArrayList<>();
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -61,6 +64,9 @@ public class Main {
                 email,
                 batch
         );
+        students.add(student);
+        System.out.println("Student added successfully!");
+        System.out.println("Total students: " + students.size());
 
         displayStudentDetails(student);
     }
@@ -75,5 +81,21 @@ public class Main {
         System.out.println("Active: " + student.isActive());
 
         System.out.println("Display Name: " + student.getDisplayName());
+    }
+
+    public static void viewAllStudents() {
+
+        if (students.isEmpty()) {
+            System.out.println("No students found.");
+            return;
+        }
+
+        System.out.println("======= ALL STUDENTS =======");
+
+        for (Student student : students) {
+            displayStudentDetails(student);
+        }
+
+        System.out.println("Total students: " + students.size());
     }
 }
