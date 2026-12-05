@@ -5,6 +5,22 @@ public class Main {
 
     public static void main(String[] args) {
 
+        Student student = new Student(
+            101,
+            "John",
+            "Doe",
+            "john@example.com",
+            "Java-01"
+        );
+
+
+        System.out.println(student.id);
+        System.out.println(student.firstName);
+        System.out.println(student.lastName);
+        System.out.println(student.email);
+        System.out.println(student.batch);
+        System.out.println(student.active);
+
         Scanner scanner = new Scanner(System.in);
 
         int choice = 0;
