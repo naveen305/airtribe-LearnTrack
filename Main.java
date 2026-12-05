@@ -1,12 +1,12 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
 
-    private static ArrayList<Student> students = new ArrayList<>();
+    private static StudentService studentService = new StudentService();
 
     public static void main(String[] args) {
+
         Scanner scanner = new Scanner(System.in);
 
         int choice = 0;
@@ -14,27 +14,39 @@ public class Main {
         while (choice != 4) {
 
             displayMenu();
+
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
             scanner.nextLine();
 
             if (choice == 1) {
+
                 addStudent(scanner);
                 viewAllStudents();
+
             } else if (choice == 2) {
+
+                System.out.println("Course Management - Coming soon");
 
             } else if (choice == 3) {
 
+                System.out.println("Enrollment Management - Coming soon");
+
             } else if (choice == 4) {
+
                 System.out.println("Exiting the program. Goodbye!");
+
             } else {
+
                 System.out.println("Invalid choice. Please try again.");
             }
         }
+
         scanner.close();
     }
 
     public static void displayMenu() {
+
         System.out.println("\n======= LEARNTRACK =======");
         System.out.println("1. Student Management");
         System.out.println("2. Course Management");
@@ -56,23 +68,22 @@ public class Main {
         System.out.print("Enter batch: ");
         String batch = scanner.nextLine();
 
-        int studentId = IdGenerator.getNextStudentId();
-
-        Student student = new Student(
-                studentId,
+        Student student = studentService.addStudent(
                 firstName,
                 lastName,
                 email,
                 batch
         );
-        students.add(student);
+
         System.out.println("Student added successfully!");
-        System.out.println("Total students: " + students.size());
+        System.out.println("Total students: " 
+                + studentService.getStudentCount());
 
         displayStudentDetails(student);
     }
 
     public static void displayStudentDetails(Student student) {
+
         System.out.println("======= STUDENT DETAILS =======");
         System.out.println("ID: " + student.getId());
         System.out.println("First Name: " + student.getFirstName());
@@ -80,11 +91,12 @@ public class Main {
         System.out.println("Email: " + student.getEmail());
         System.out.println("Batch: " + student.getBatch());
         System.out.println("Active: " + student.isActive());
-
         System.out.println("Display Name: " + student.getDisplayName());
     }
 
     public static void viewAllStudents() {
+
+        ArrayList<Student> students = studentService.listStudents();
 
         if (students.isEmpty()) {
             System.out.println("No students found.");
