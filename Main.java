@@ -14,12 +14,12 @@ public class Main {
         );
 
 
-        System.out.println(student.id);
-        System.out.println(student.firstName);
-        System.out.println(student.lastName);
-        System.out.println(student.email);
-        System.out.println(student.batch);
-        System.out.println(student.active);
+        System.out.println(student.getId());
+        System.out.println(student.getFirstName());
+        System.out.println(student.getLastName());
+        System.out.println(student.getEmail());
+        System.out.println(student.getBatch());
+        System.out.println(student.isActive());
 
         Scanner scanner = new Scanner(System.in);
 
