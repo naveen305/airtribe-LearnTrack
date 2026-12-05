@@ -21,8 +21,7 @@ public class Main {
 
             if (choice == 1) {
 
-                addStudent(scanner);
-                viewAllStudents();
+                studentManagementMenu(scanner);
 
             } else if (choice == 2) {
 
@@ -53,6 +52,48 @@ public class Main {
         System.out.println("3. Enrollment Management");
         System.out.println("4. Exit");
     }
+
+    public static void studentManagementMenu(Scanner scanner) {
+
+    int choice = 0;
+
+    while (choice != 6) {
+
+        System.out.println("\n======= STUDENT MANAGEMENT =======");
+        System.out.println("1. Add Student");
+        System.out.println("2. View All Students");
+        System.out.println("3. Search Student by ID");
+        System.out.println("4. Update Student");
+        System.out.println("5. Deactivate Student");
+        System.out.println("6. Back to Main Menu");
+
+        System.out.print("Enter your choice: ");
+        choice = scanner.nextInt();
+        scanner.nextLine();
+
+        if (choice == 1) {
+            addStudent(scanner);
+
+        } else if (choice == 2) {
+            viewAllStudents();
+
+        } else if (choice == 3) {
+            System.out.println("Search Student - Coming soon");
+
+        } else if (choice == 4) {
+            System.out.println("Update Student - Coming soon");
+
+        } else if (choice == 5) {
+            System.out.println("Deactivate Student - Coming soon");
+
+        } else if (choice == 6) {
+            System.out.println("Returning to Main Menu");
+
+        } else {
+            System.out.println("Invalid choice. Please try again.");
+        }
+    }
+}
 
     public static void addStudent(Scanner scanner) {
 
