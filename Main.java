@@ -1,37 +1,65 @@
+
 import java.util.Scanner;
 
 public class Main {
+
     public static void main(String[] args) {
 
         Scanner scanner = new Scanner(System.in);
 
-        System.out.print("Enter student name: ");
-        String studentName = scanner.nextLine();
+        int choice = 0;
 
-         System.out.print("Enter student ID: ");
-         int studentId = scanner.nextInt();
+        while (choice != 4) {
 
-         if(studentId <= 0) {
-             System.out.println("Invalid student ID. Please enter a positive integer.");
-             return;
-         }
+            System.out.println("\n======= LEARNTRACK =======");
+            System.out.println("1. Student Management");
+            System.out.println("2. Course Management");
+            System.out.println("3. Enrollment Management");
+            System.out.println("4. Exit");
 
-         System.out.print("Enter age: ");
-         int age = scanner.nextInt();
-         
-         if(age < 18 || age > 70) {
-             System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
-             return;
-         }
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine();
 
-         boolean isActive = true;
+            if (choice == 1) {
+                System.out.print("Enter student name: ");
+                String studentName = scanner.nextLine();
 
-        System.out.println("======= STUDENT DETAILS =======");
-        System.out.println("Name: " + studentName);
-        System.out.println("ID: " + studentId);
-        System.out.println("Age: " + age);
-        System.out.println("Active: " + isActive);
+                System.out.print("Enter student ID: ");
+                int studentId = scanner.nextInt();
 
+                while (studentId <= 0) {
+                    System.out.println("Invalid student ID.");
+                    System.out.print("Enter student ID again: ");
+                    studentId = scanner.nextInt();
+                }
+
+                System.out.print("Enter age: ");
+                int age = scanner.nextInt();
+
+                while (age < 18 || age > 70) {
+                    System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
+                    System.out.print("Enter Age again: ");
+                    age = scanner.nextInt();
+                }
+
+                boolean isActive = true;
+
+                System.out.println("======= STUDENT DETAILS =======");
+                System.out.println("Name: " + studentName);
+                System.out.println("ID: " + studentId);
+                System.out.println("Age: " + age);
+                System.out.println("Active: " + isActive);
+            } else if (choice == 2) {
+
+            } else if (choice == 3) {
+
+            } else if (choice == 4) {
+                System.out.println("Exiting the program. Goodbye!");
+            } else {
+                System.out.println("Invalid choice. Please try again.");
+            }
+        }
         scanner.close();
     }
 }
