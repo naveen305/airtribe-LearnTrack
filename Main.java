@@ -17,7 +17,7 @@ public class Main {
             scanner.nextLine();
 
             if (choice == 1) {
-                addStudent();
+                addStudent(scanner);
             } else if (choice == 2) {
 
             } else if (choice == 3) {
@@ -46,7 +46,7 @@ public class Main {
         System.out.print("Enter student ID: ");
         int studentId = scanner.nextInt();
 
-        while (studentId <= 0) {
+        while (!isValidStudentId(studentId)) {
             System.out.println("Invalid student ID.");
             System.out.print("Enter student ID again: ");
             studentId = scanner.nextInt();
@@ -55,7 +55,7 @@ public class Main {
         System.out.print("Enter age: ");
         int age = scanner.nextInt();
 
-        while (age < 18 || age > 70) {
+        while (!isValidAge(age)) {
             System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
             System.out.print("Enter Age again: ");
             age = scanner.nextInt();
@@ -63,10 +63,27 @@ public class Main {
 
         boolean isActive = true;
 
+        displayStudentDetails(studentName, studentId, age, isActive);
+    }
+
+
+    public static boolean isValidStudentId(int studentId) {
+        return studentId > 0;
+    }
+
+    public static boolean isValidAge(int age) {
+        return age >= 18 && age <= 70;
+    }
+
+    public static void displayStudentDetails(String studentName, int studentId, int age, boolean isActive) {
+        displayStudentDetails(studentName, studentId);
+        System.out.println("Age: " + age);
+        System.out.println("Active: " + isActive);
+    }
+
+    public static void displayStudentDetails(String studentName, int studentId) {
         System.out.println("======= STUDENT DETAILS =======");
         System.out.println("Name: " + studentName);
         System.out.println("ID: " + studentId);
-        System.out.println("Age: " + age);
-        System.out.println("Active: " + isActive);
     }
 }
