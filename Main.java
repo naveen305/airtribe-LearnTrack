@@ -11,45 +11,13 @@ public class Main {
 
         while (choice != 4) {
 
-            System.out.println("\n======= LEARNTRACK =======");
-            System.out.println("1. Student Management");
-            System.out.println("2. Course Management");
-            System.out.println("3. Enrollment Management");
-            System.out.println("4. Exit");
-
+            displayMenu();
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
             scanner.nextLine();
 
             if (choice == 1) {
-                System.out.print("Enter student name: ");
-                String studentName = scanner.nextLine();
-
-                System.out.print("Enter student ID: ");
-                int studentId = scanner.nextInt();
-
-                while (studentId <= 0) {
-                    System.out.println("Invalid student ID.");
-                    System.out.print("Enter student ID again: ");
-                    studentId = scanner.nextInt();
-                }
-
-                System.out.print("Enter age: ");
-                int age = scanner.nextInt();
-
-                while (age < 18 || age > 70) {
-                    System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
-                    System.out.print("Enter Age again: ");
-                    age = scanner.nextInt();
-                }
-
-                boolean isActive = true;
-
-                System.out.println("======= STUDENT DETAILS =======");
-                System.out.println("Name: " + studentName);
-                System.out.println("ID: " + studentId);
-                System.out.println("Age: " + age);
-                System.out.println("Active: " + isActive);
+                addStudent();
             } else if (choice == 2) {
 
             } else if (choice == 3) {
@@ -61,5 +29,44 @@ public class Main {
             }
         }
         scanner.close();
+    }
+
+    public static void displayMenu() {
+        System.out.println("\n======= LEARNTRACK =======");
+        System.out.println("1. Student Management");
+        System.out.println("2. Course Management");
+        System.out.println("3. Enrollment Management");
+        System.out.println("4. Exit");
+    }
+
+    public static void addStudent(Scanner scanner) {
+        System.out.print("Enter student name: ");
+        String studentName = scanner.nextLine();
+
+        System.out.print("Enter student ID: ");
+        int studentId = scanner.nextInt();
+
+        while (studentId <= 0) {
+            System.out.println("Invalid student ID.");
+            System.out.print("Enter student ID again: ");
+            studentId = scanner.nextInt();
+        }
+
+        System.out.print("Enter age: ");
+        int age = scanner.nextInt();
+
+        while (age < 18 || age > 70) {
+            System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
+            System.out.print("Enter Age again: ");
+            age = scanner.nextInt();
+        }
+
+        boolean isActive = true;
+
+        System.out.println("======= STUDENT DETAILS =======");
+        System.out.println("Name: " + studentName);
+        System.out.println("ID: " + studentId);
+        System.out.println("Age: " + age);
+        System.out.println("Active: " + isActive);
     }
 }
