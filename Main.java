@@ -11,8 +11,18 @@ public class Main {
          System.out.print("Enter student ID: ");
          int studentId = scanner.nextInt();
 
+         if(studentId <= 0) {
+             System.out.println("Invalid student ID. Please enter a positive integer.");
+             return;
+         }
+
          System.out.print("Enter age: ");
          int age = scanner.nextInt();
+         
+         if(age < 18 || age > 70) {
+             System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
+             return;
+         }
 
          boolean isActive = true;
 
