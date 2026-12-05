@@ -4,23 +4,6 @@ import java.util.Scanner;
 public class Main {
 
     public static void main(String[] args) {
-
-        Student student = new Student(
-            101,
-            "John",
-            "Doe",
-            "john@example.com",
-            "Java-01"
-        );
-
-
-        System.out.println(student.getId());
-        System.out.println(student.getFirstName());
-        System.out.println(student.getLastName());
-        System.out.println(student.getEmail());
-        System.out.println(student.getBatch());
-        System.out.println(student.isActive());
-
         Scanner scanner = new Scanner(System.in);
 
         int choice = 0;
@@ -56,50 +39,40 @@ public class Main {
     }
 
     public static void addStudent(Scanner scanner) {
-        System.out.print("Enter student name: ");
-        String studentName = scanner.nextLine();
 
-        System.out.print("Enter student ID: ");
-        int studentId = scanner.nextInt();
+        System.out.print("Enter first name: ");
+        String firstName = scanner.nextLine();
 
-        while (!isValidStudentId(studentId)) {
-            System.out.println("Invalid student ID.");
-            System.out.print("Enter student ID again: ");
-            studentId = scanner.nextInt();
-        }
+        System.out.print("Enter last name: ");
+        String lastName = scanner.nextLine();
 
-        System.out.print("Enter age: ");
-        int age = scanner.nextInt();
+        System.out.print("Enter email: ");
+        String email = scanner.nextLine();
 
-        while (!isValidAge(age)) {
-            System.out.println("Invalid age. Please enter a positive age between 18 and 70.");
-            System.out.print("Enter Age again: ");
-            age = scanner.nextInt();
-        }
+        System.out.print("Enter batch: ");
+        String batch = scanner.nextLine();
 
-        boolean isActive = true;
+        int studentId = IdGenerator.getNextStudentId();
 
-        displayStudentDetails(studentName, studentId, age, isActive);
+        Student student = new Student(
+                studentId,
+                firstName,
+                lastName,
+                email,
+                batch
+        );
+
+        displayStudentDetails(student);
     }
 
 
-    public static boolean isValidStudentId(int studentId) {
-        return studentId > 0;
-    }
-
-    public static boolean isValidAge(int age) {
-        return age >= 18 && age <= 70;
-    }
-
-    public static void displayStudentDetails(String studentName, int studentId, int age, boolean isActive) {
-        displayStudentDetails(studentName, studentId);
-        System.out.println("Age: " + age);
-        System.out.println("Active: " + isActive);
-    }
-
-    public static void displayStudentDetails(String studentName, int studentId) {
+    public static void displayStudentDetails(Student student) {
         System.out.println("======= STUDENT DETAILS =======");
-        System.out.println("Name: " + studentName);
-        System.out.println("ID: " + studentId);
+        System.out.println("ID: " + student.getId());
+        System.out.println("First Name: " + student.getFirstName());
+        System.out.println("Last Name: " + student.getLastName());
+        System.out.println("Email: " + student.getEmail());
+        System.out.println("Batch: " + student.getBatch());
+        System.out.println("Active: " + student.isActive());
     }
 }
